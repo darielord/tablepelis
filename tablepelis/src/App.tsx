@@ -9,6 +9,8 @@ function App() {
 
   const state = useMovies(page);
 
+  const [input, setInput] = useState("");
+
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -24,6 +26,23 @@ function App() {
   return (
     <>
       {renderMovies(state)}
+
+      <input
+        type="number"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+      />
+      <button
+        onClick={() => {
+          const target = clampPage(Number(input), total);
+          setPage(target);
+          setInput("");
+        }}
+      >
+        {" "}
+        Ir
+      </button>
+
       <button
         onClick={() => setPage((p) => clampPage(p - 1, total))}
         disabled={page === 1}
