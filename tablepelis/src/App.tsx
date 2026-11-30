@@ -1,7 +1,7 @@
 import { useMovies } from "./useMovies";
 import { renderMovies } from "./renderMovies";
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
+import { clampPage } from "./clampPage";
 import "./App.css";
 
 function App() {
@@ -9,18 +9,33 @@ function App() {
 
   const state = useMovies(page);
 
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [page]);
+
   const totalpages =
     state.status === "success" ? Math.min(state.data.total_pages, 500) : null;
+
+  const total = totalpages === null ? page : totalpages;
 
   return (
     <>
       {renderMovies(state)}
-      <button onClick={() => setPage((p) => p - 1)} disabled={page === 1}>
+      <button
+        onClick={() => setPage((p) => clampPage(p - 1, total))}
+        disabled={page === 1}
+      >
         Anterior
       </button>
-      <p> Pagina {page}</p>
+      <p>
+        {" "}
+        Pagina {page} {totalpages === null ? "" : `de ${totalpages}`}{" "}
+      </p>
       <button
-        onClick={() => setPage((p) => p + 1)}
+        onClick={() => setPage((p) => clampPage(p + 1, total))}
         disabled={totalpages === null || page >= totalpages}
       >
         Siguiente
