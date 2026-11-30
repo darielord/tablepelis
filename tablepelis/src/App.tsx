@@ -2,10 +2,11 @@ import { useMovies } from "./useMovies";
 import { renderMovies } from "./renderMovies";
 import { useEffect, useState } from "react";
 import { clampPage } from "./clampPage";
+import { readPage } from "./pageParam";
 import "./App.css";
 
 function App() {
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(() => readPage(window.location.search));
 
   const state = useMovies(page);
 
@@ -16,6 +17,8 @@ function App() {
       top: 0,
       behavior: "smooth",
     });
+
+    window.history.replaceState(null, "", `?page=${page}`);
   }, [page]);
 
   const totalpages =
