@@ -3,8 +3,12 @@ import type { RequestState } from "./types";
 import type { MoviesPage } from "./types";
 import type { ApiError } from "./types";
 import { fetchPopularMovies } from "./fetchPopularMovies";
+import { fetchSearchMovies } from "./fetchSearchMovies";
 
-export function useMovies(page: number): RequestState<MoviesPage, ApiError> {
+export function useMovies(
+  page: number,
+  query: string,
+): RequestState<MoviesPage, ApiError> {
   const [state, setState] = useState<RequestState<MoviesPage, ApiError>>({
     status: "loading",
   });
@@ -13,7 +17,14 @@ export function useMovies(page: number): RequestState<MoviesPage, ApiError> {
     setState({ status: "loading" });
     const controller = new AbortController();
 
-    fetchPopularMovies(page, controller.signal).then((result) => {
+    const clean = query.trim();
+
+    const request =
+      clean === ""
+        ? fetchPopularMovies(page, controller.signal)
+        : fetchSearchMovies(clean, page, controller.signal);
+
+    request.then((result) => {
       if (controller.signal.aborted) {
         return;
       } else if (result.ok) {
@@ -26,7 +37,7 @@ export function useMovies(page: number): RequestState<MoviesPage, ApiError> {
     return () => {
       controller.abort();
     };
-  }, [page]);
+  }, [page, query]);
 
   return state;
 }

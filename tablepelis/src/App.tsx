@@ -1,16 +1,31 @@
 import { useMovies } from "./useMovies";
 import { renderMovies } from "./renderMovies";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clampPage } from "./clampPage";
 import { readPage } from "./pageParam";
 import "./App.css";
+import { useDebounce } from "./useDebounce";
 
 function App() {
   const [page, setPage] = useState(() => readPage(window.location.search));
 
-  const state = useMovies(page);
+  const [text, setText] = useState("");
+
+  const debounced = useDebounce(text, 500);
+
+  const state = useMovies(page, debounced);
 
   const [input, setInput] = useState("");
+
+  const isFirstRun = useRef<boolean>(true);
+
+  useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    setPage(1);
+  }, [debounced]);
 
   useEffect(() => {
     window.scrollTo({
@@ -28,6 +43,14 @@ function App() {
 
   return (
     <>
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Buscar pelicula"
+      >
+        {" "}
+      </input>
+
       {renderMovies(state)}
 
       <input
