@@ -26,3 +26,20 @@ export type RequestState<T, E> =
   | { readonly status: "loading" }
   | { readonly status: "success"; readonly data: T }
   | { readonly status: "error"; readonly error: E };
+
+export type Genre = {
+  readonly id: number;
+
+  readonly name: string;
+};
+
+export type MovieDetail = {
+  readonly id: number;
+  readonly title: string;
+  readonly overview: string;
+  readonly release_date: string;
+  readonly poster_path: string | null;
+  readonly vote_average: number;
+  readonly runtime: number | null;
+  readonly genres: readonly Genre[];
+};
