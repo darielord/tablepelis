@@ -43,13 +43,16 @@ function App() {
 
   return (
     <>
+      {debounced.trim() === "" ? (
+        <h2>Populares </h2>
+      ) : (
+        <h2>{`Resultados para ${debounced}`} </h2>
+      )}
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Buscar pelicula"
-      >
-        {" "}
-      </input>
+      ></input>
 
       {renderMovies(state)}
 

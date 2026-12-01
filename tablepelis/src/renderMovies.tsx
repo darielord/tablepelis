@@ -5,6 +5,7 @@ import { type MoviesPage } from "./types";
 
 import type { ApiError } from "./types";
 import { MovieCard } from "./MovieCard";
+import { errorMessage } from "./errorMessage";
 
 export function renderMovies(
   state: RequestState<MoviesPage, ApiError>,
@@ -17,18 +18,12 @@ export function renderMovies(
       return <p>{"Cargando..."}</p>;
 
     case "error":
-      switch (state.error.kind) {
-        case "network":
-          return <p>{"sin conexion..."}</p>;
-
-        case "http":
-          return <p>{"error del servidor..."}</p>;
-        case "invalid-data":
-          return <p>{"datos inesperados..."}</p>;
-      }
+      return <p>{errorMessage(state.error)}</p>;
 
     case "success":
-      return (
+      return state.data.results.length === 0 ? (
+        <p> Sin resultados</p>
+      ) : (
         <ul>
           {state.data.results.map((movie) => (
             <li key={movie.id}>
