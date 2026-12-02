@@ -66,3 +66,33 @@ ul {
     padding: 0 12px 12px;
   }
 }
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.MovieCard {
+  animation: entrada 0.4s ease-out both;
+}
+
+.MovieCard button {
+  margin: 8px 12px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--acento);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.MovieCard button:hover {
+  filter: brightness(1.1);
+}
