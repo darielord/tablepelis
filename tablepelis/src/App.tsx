@@ -34,6 +34,16 @@ function App() {
   }, [debounced]);
 
   useEffect(() => {
+    if (selectedId === null) {
+      return;
+    }
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [selectedId]);
+
+  useEffect(() => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -50,7 +60,9 @@ function App() {
   return (
     <>
       {renderMovieDetail(detail)}
-      <button onClick={() => setSelectedId(null)}> Cerrar</button>
+      {selectedId !== null ? (
+        <button onClick={() => setSelectedId(null)}> Cerrar</button>
+      ) : null}
 
       {debounced.trim() === "" ? (
         <h2>Populares </h2>
