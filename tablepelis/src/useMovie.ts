@@ -33,7 +33,6 @@ export function useMovie(
     return () => {
       controller.abort();
     };
-
-    return state;
   }, [id]);
+  return state;
 }
