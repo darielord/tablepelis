@@ -5,6 +5,8 @@ import { clampPage } from "./clampPage";
 import { readPage } from "./pageParam";
 import "./App.css";
 import { useDebounce } from "./useDebounce";
+import { renderMovieDetail } from "./renderMovieDetail";
+import { useMovie } from "./useMovie";
 
 function App() {
   const [page, setPage] = useState(() => readPage(window.location.search));
@@ -16,6 +18,10 @@ function App() {
   const state = useMovies(page, debounced);
 
   const [input, setInput] = useState("");
+
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const detail = useMovie(selectedId);
 
   const isFirstRun = useRef<boolean>(true);
 
@@ -43,6 +49,9 @@ function App() {
 
   return (
     <>
+      {renderMovieDetail(detail)}
+      <button onClick={() => setSelectedId(null)}> Cerrar</button>
+
       {debounced.trim() === "" ? (
         <h2>Populares </h2>
       ) : (
@@ -54,7 +63,7 @@ function App() {
         placeholder="Buscar pelicula"
       ></input>
 
-      {renderMovies(state)}
+      {renderMovies(state, (id) => setSelectedId(id))}
 
       <input
         type="number"

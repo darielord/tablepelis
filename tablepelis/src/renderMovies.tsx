@@ -9,6 +9,7 @@ import { errorMessage } from "./errorMessage";
 
 export function renderMovies(
   state: RequestState<MoviesPage, ApiError>,
+  onSelect: (id: number) => void,
 ): ReactNode {
   switch (state.status) {
     case "idle":
@@ -28,7 +29,7 @@ export function renderMovies(
           {state.data.results.map((movie) => (
             <li key={movie.id}>
               {" "}
-              <MovieCard movie={movie} />{" "}
+              <MovieCard movie={movie} onSelect={onSelect} />
             </li>
           ))}
         </ul>
